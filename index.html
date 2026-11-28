@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ko" translate="no" class="notranslate">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>우아한청년들 채용시스템 구축 — Portfolio</title>
+<meta name="description" content="배달과 물류가 이루어지는 현장을 담은 우아한청년들 채용 웹사이트 구축 프로젝트">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+<link rel="stylesheet" href="css/style.css?v=1">
+</head>
+<body>
+
+<!-- Design base: 1920 × 5370 (Figma: port_최영일 / 우아한청년들 채용시스템 구축, node 2151:21013) -->
+<div class="viewport" id="viewport">
+  <main class="page" id="page">
+
+    <!-- big monitors: hero continues with its edge pixels, photo with a mirrored blur -->
+    <div class="bleed bleed-hero-l" aria-hidden="true"></div>
+    <div class="bleed bleed-hero-r" aria-hidden="true"></div>
+    <div class="bleed bleed-photo-l" aria-hidden="true"></div>
+    <div class="bleed bleed-photo-r" aria-hidden="true"></div>
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" aria-label="프로젝트 개요">
+      <div class="hero-photo"><img src="assets/hero-mockup.jpg" alt="우아한청년들 채용 웹사이트 메인 화면이 띄워진 노트북 목업" width="1920" height="1186"></div>
+
+      <h1 class="logo reveal"><img src="assets/logo.svg" alt="우아한청년들" width="135.503" height="36"></h1>
+
+      <p class="summary blur">
+        <span class="ln">우아한청년들의 채용 웹사이트에 배달과 물류가 이루어지는 현장을 담았습니다. 현장 사진과 구성원 인터뷰로 일하는 모습을 보여주고,</span>
+        <span class="ln">굵은 제목과 민트 포인트로 정보를 구분해 PC와 모바일에서 공고와 전형을 쉽게 찾을 수 있도록 설계했습니다.</span>
+      </p>
+
+      <div class="intro">
+        <h2 class="intro-title blur" style="--d:.15s"><span class="ln">우아한청년들</span><span class="ln">채용시스템 구축</span></h2>
+        <p class="intro-desc blur" style="--d:.3s">
+          <span class="ln">라이더와 물류 거점의 사진을 전면에 담아,</span>
+          <span class="ln">배달과 물류를 움직이는 사람들을</span>
+          <span class="ln">채용 사이트의 첫인상으로 보여줍니다.</span>
+        </p>
+        <p class="role blur" style="--d:.45s"><span class="ln">Design Directing</span><span class="ln">Design</span></p>
+      </div>
+    </section>
+
+    <!-- ============ RIDER PHOTO ============ -->
+    <div class="photo" aria-hidden="true"><img src="assets/photo-rider.jpg" alt="" width="1920" height="1493" loading="lazy"></div>
+
+    <!-- ============ SCREENS ============
+         PNG = Figma export of each frame incl. its drop shadow (2x),
+         shadow made transparent so it falls naturally on the photo / white. -->
+    <figure class="shot shot-web-main reveal">
+      <img src="assets/web-main.png" alt="PC 우아한청년들 소개 — 사업 소개 화면" width="1461" height="1447.5" loading="lazy">
+    </figure>
+
+    <figure class="shot shot-web-intro reveal">
+      <img src="assets/web-intro.png" alt="PC 일하는 방식 · 구성원 인터뷰 화면" width="1077" height="1447.5" loading="lazy">
+    </figure>
+
+    <figure class="shot shot-mo-main reveal">
+      <img src="assets/mo-main.png" alt="모바일 메인 — 현장 사진 위 검색 화면" width="306.5" height="602.5" loading="lazy">
+    </figure>
+
+    <figure class="shot shot-mo-interview reveal" style="--d:.1s">
+      <img src="assets/mo-interview.png" alt="모바일 근무자 인터뷰 화면" width="306.5" height="602.5" loading="lazy">
+    </figure>
+
+    <figure class="shot shot-web-bmart reveal">
+      <img src="assets/web-bmart.png" alt="PC B마트 크루 채용 화면" width="1461" height="1109.5" loading="lazy">
+    </figure>
+
+    <figure class="shot shot-mo-set reveal">
+      <img src="assets/mo-set.png" alt="모바일 전형 안내 · B마트 크루 · 진행중인 채용 화면" width="890" height="599.5" loading="lazy">
+    </figure>
+
+    <!-- ============ TEXT BLOCKS ============ -->
+    <div class="txt-block txt-search blur">
+      <h3 class="tb-title">현장 사진 위에 놓은 검색</h3>
+      <p class="tb-desc">
+        <span class="ln">현장 사진 위에 굵은 흰색 제목을 얹고,</span>
+        <span class="ln">검색창과 직무 태그를 첫 화면에 배치해</span>
+        <span class="ln">브랜드 소개에서 공고 탐색으로 이어집니다.</span>
+      </p>
+    </div>
+
+    <div class="txt-block txt-interview blur">
+      <h3 class="tb-title">현장을 보여주는 사진과 인터뷰</h3>
+      <p class="tb-desc">
+        <span class="ln">원형 사진과 점선으로 사업을 소개하고,</span>
+        <span class="ln">인물 사진과 인용문을 나란히 배치해</span>
+        <span class="ln">구성원이 일하는 모습을 전합니다.</span>
+      </p>
+    </div>
+
+    <div class="txt-block txt-bmart blur">
+      <h3 class="tb-title">캐릭터로 만나는 B마트 크루</h3>
+      <p class="tb-desc">
+        <span class="ln">민트 배경과 크루 캐릭터로</span>
+        <span class="ln">B마트 채용 화면에 개성을 더하고,</span>
+        <span class="ln">메뉴에서 업무와 지원 정보를 나눴습니다.</span>
+      </p>
+    </div>
+
+    <div class="txt-block txt-process blur">
+      <h3 class="tb-title">모바일에서 한눈에 보는 전형</h3>
+      <p class="tb-desc">
+        <span class="ln">전형 순서는 번호가 붙은 세로 목록으로,</span>
+        <span class="ln">진행 중인 공고는 한 줄씩 구분해</span>
+        <span class="ln">작은 화면에서도 순서대로 읽히게 했습니다.</span>
+      </p>
+    </div>
+
+  </main>
+</div>
+
+<script src="js/main.js?v=1"></script>
+</body>
+</html>

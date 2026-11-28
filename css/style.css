@@ -1,0 +1,141 @@
+/* =========================================================
+   우아한청년들 채용시스템 구축 — Portfolio detail
+   Design base: 1920 × 5370 (Figma: port_최영일 / node 2151:21013)
+   The 1920 stage is scaled by js/main.js (--s), same approach as the
+   Lotte Hotel publishing: 1:1 at 1920, centred and never enlarged on
+   wider monitors, scaled down below 1920.
+   ========================================================= */
+
+:root {
+  --s: 1;
+  --sh: 5370;
+  --ease: cubic-bezier(.22, .61, .36, 1);
+  --kr: "Pretendard", "Pretendard Variable", -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --bg: #fff;
+  --ink: #000;
+  --ink-2: #111;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--bg); }
+body { font-family: var(--kr); color: var(--ink); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+img { display: block; max-width: none; }
+figure { margin: 0; }
+.ln { display: block; }
+
+/* ---------- stage ---------- */
+.viewport {
+  position: relative;
+  width: 100%;
+  height: calc(var(--sh) * var(--s) * 1px);
+  overflow: hidden;
+}
+.page {
+  position: absolute; top: 0; left: 50%;
+  width: 1920px; height: 5370px;
+  margin-left: -960px;
+  background: var(--bg);
+  transform: scale(var(--s));
+  transform-origin: 50% 0;
+}
+.page > * { position: absolute; }
+
+/* bleed: on monitors wider than 1920, hero + photo continue with their edge pixels */
+.bleed { width: 3000px; background-repeat: repeat-x; }
+.bleed-hero-l  { left: -3000px; top: 0;    height: 1186px; background-image: url("../assets/hero-edge-l.png");  background-size: 1px 1186px; }
+.bleed-hero-r  { left: 1920px;  top: 0;    height: 1186px; background-image: url("../assets/hero-edge-r.png");  background-size: 1px 1186px; }
+/* photo: a mirrored, blurred copy continues the scene (a stretched edge would smear the rider) */
+.bleed-photo-l, .bleed-photo-r { top: 1186px; height: 1493px; overflow: hidden; background: #5e5f62; }
+.bleed-photo-l { left: -3000px; }
+.bleed-photo-r { left: 1920px; }
+.bleed-photo-l::before, .bleed-photo-r::before {
+  content: ""; position: absolute; top: 0; bottom: 0; width: 1920px;
+  background: url("../assets/photo-rider.jpg") 0 0 / 1920px 1493px;
+  transform: scaleX(-1); filter: blur(36px) brightness(.82);
+}
+.bleed-photo-l::before { right: -60px; }
+.bleed-photo-r::before { left: -60px; }
+
+/* ---------- hero ---------- */
+.hero { left: 0; top: 0; width: 1920px; height: 1186px; }
+.hero > * { position: absolute; }
+.hero-photo { left: 0; top: 0; width: 1920px; height: 1186px; overflow: hidden; }
+.hero-photo img { width: 1920px; height: 1186px; transform-origin: 50% 60%; animation: heroIn 1.8s var(--ease) both; }
+@keyframes heroIn { from { transform: scale(1.06); opacity: 0; filter: blur(12px); } to { transform: none; opacity: 1; filter: none; } }
+
+.logo { left: 63px; top: 75px; width: 135.503px; height: 36px; }
+.logo img { width: 135.503px; height: 36px; }
+
+.summary {
+  left: 468px; top: 70px;
+  font-size: 18px; font-weight: 500; line-height: 1.5; letter-spacing: -0.72px;
+  white-space: nowrap; color: var(--ink-2);
+}
+
+.intro {
+  left: 60px; top: 244px; width: 338px;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 28px;
+  color: var(--ink-2); word-break: keep-all;
+}
+.intro-title { font-size: 36px; font-weight: 700; line-height: 1.3; text-transform: uppercase; white-space: nowrap; }
+.intro-desc, .role { font-size: 18px; font-weight: 500; line-height: 1.5; letter-spacing: -0.72px; }
+
+/* ---------- rider photo ---------- */
+.photo { left: 0; top: 1186px; width: 1920px; height: 1493px; overflow: hidden; }
+.photo img { width: 1920px; height: 1493px; }
+
+/* ---------- mockup shots ----------
+   left/top = Figma frame position − shadow/stroke padding inside the export */
+.shot img { width: 100%; height: auto; }
+.shot-web-main     { left: 30px;    top: 1290px;   width: 1461px; }  /* frame 66, 1329    */
+.shot-web-intro    { left: 843px;   top: 2376px;   width: 1077px; }  /* frame 879, 2415   */
+.shot-mo-main      { left: 149px;   top: 2401px;   width: 306.5px; } /* frame 164, 2416   */
+.shot-mo-interview { left: 481px;   top: 3079px;   width: 306.5px; } /* frame 496, 3094   */
+.shot-web-bmart    { left: 183px;   top: 3783px;   width: 1461px; }  /* frame 219, 3822   */
+.shot-mo-set       { left: 750.5px; top: 4634px;   width: 890px; }   /* frame 765, 4648.5 */
+
+/* ---------- text blocks ---------- */
+.txt-block { width: 338px; display: flex; flex-direction: column; gap: 12px; align-items: flex-start; word-break: keep-all; color: var(--ink); }
+.tb-title { font-size: 22px; font-weight: 700; line-height: 28px; }
+.tb-desc { font-size: 18px; font-weight: 400; line-height: 1.5; letter-spacing: -0.72px; }
+.tb-desc .ln { white-space: nowrap; }
+
+.txt-search    { left: 481px;  top: 2503px;     color: #fff; }
+.txt-interview { left: 160px;  top: 3141.46px; }
+.txt-bmart     { left: 1258px; top: 3829px; }
+.txt-process   { left: 425px;  top: 4651px; }
+
+/* =========================================================
+   MOTION (from the Lotte Hotel publishing)
+   .blur   → each line comes in from a blur, staggered
+   .reveal → image fades up from a soft blur
+   ========================================================= */
+.js .blur .ln,
+.js .blur.tb-title,
+.js .blur .tb-title {
+  opacity: 0;
+  filter: blur(14px);
+  transform: translate3d(0, .35em, 0);
+  transition:
+    opacity .95s var(--ease) calc(var(--d, 0s) + var(--i, 0) * .09s),
+    filter 1.05s var(--ease) calc(var(--d, 0s) + var(--i, 0) * .09s),
+    transform 1.2s var(--ease) calc(var(--d, 0s) + var(--i, 0) * .09s);
+}
+.js .blur.is-in .ln,
+.js .blur.is-in .tb-title { opacity: 1; filter: blur(0); transform: none; }
+
+.js .reveal {
+  opacity: 0;
+  filter: blur(8px);
+  translate: 0 60px;
+  transition:
+    opacity .9s var(--ease) var(--d, 0s),
+    filter 1s var(--ease) var(--d, 0s),
+    translate 1.2s var(--ease) var(--d, 0s);
+}
+.js .reveal.is-in { opacity: 1; filter: blur(0); translate: 0 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-photo img { animation: none; }
+  .js .reveal, .js .blur .ln, .js .blur .tb-title { opacity: 1; filter: none; transform: none; translate: none; transition: none; }
+}
